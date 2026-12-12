@@ -6,6 +6,7 @@ import math
 import time
 import sqlite3
 import random
+import importlib.util
 import urllib.parse
 from datetime import datetime
 from bs4 import BeautifulSoup
@@ -13,8 +14,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import feedparser
 import requests
 
-# Mengimpor fungsi inti dari import.py agar struktur HTML, SEO, Sitemap, dan SQLite tetap seragam
-import import as portal
+# Memuat import.py secara dinamis karena 'import' adalah reserved keyword di Python
+_spec = importlib.util.spec_from_file_location("portal_module", os.path.join(os.path.dirname(os.path.abspath(__file__)), "import.py"))
+portal = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(portal)
 
 KEYWORDS_FILE = "keywords.txt"
 KEYWORD_ARTICLES_PER_RUN = int(os.environ.get("KEYWORD_ARTICLES_PER_RUN", "50"))
@@ -223,8 +226,7 @@ def generate_articles_from_keywords():
     batch_keywords = pending_keywords[:KEYWORD_ARTICLES_PER_RUN]
     print(f"[*] Total Keyword di {KEYWORDS_FILE} : {total_kw}")
     print(f"[*] Keyword Belum Diproses       : {len(pending_keywords)}")
-    print(f"[*] Batch Eksekusi Sekarang      : {len(batch_keywords)} keyword
-")
+    print(f"[*] Batch Eksekusi Sekarang      : {len(batch_keywords)} keyword\n")
 
     total_baru = 0
     total_dup = 0
@@ -245,8 +247,7 @@ def generate_articles_from_keywords():
             except Exception as err:
                 print(f"[{idx}/{len(batch_keywords)}] ⚠️ Gagal '{kw}': {err}")
 
-    print(f"
-[*] Selesai generate keyword: +{total_baru} artikel baru, {total_dup} dilewati/duplikat.")
+    print(f"\n[*] Selesai generate keyword: +{total_baru} artikel baru, {total_dup} dilewati/duplikat.")
 
     # Bangun ulang seluruh halaman HTML statis, kategori, sitemap, RSS, dan indeks SEO menggunakan fungsi import.py
     total_pages, single_article_urls, category_urls = portal.export_paginated_files()
