@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://railfansday.github.io/importmodif/sitemap.xml
