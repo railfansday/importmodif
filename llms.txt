@@ -1,2 +1,2 @@
 # Portal
-URL: https://railfansday.github.io/importmodif
+URL: https://username.github.io/nama-repo
