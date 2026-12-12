@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://username.github.io/nama-repo/sitemap.xml
+Sitemap: https://fullimages62.web.app/sitemap.xml
