@@ -33,6 +33,9 @@ jobs:
 
       - name: Run News Scraper
         env:
+          KEYWORD_ARTICLES_PER_RUN: '1000'
+          KEYWORD_LANG: 'en'
+          KEYWORD_COUNTRY: 'US'
           BATCH_SIZE: '1000000'
           MAX_RUNTIME_MINUTES: '320'
           SCRAPE_RESERVE_MINUTES: '20'
@@ -44,18 +47,13 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          
-          # Cek status file yang berubah sebelum di-add
+
           git status
-          
-          # Paksa tambahkan seluruh file dan folder artikel
           git add -A
-          
           git status
-          
+
           if ! git diff --staged --quiet; then
             git commit -m "Auto update news, HTML, sitemap, and RSS"
-            git pull --rebase -X ours --autostash origin main || true
             git push origin main
           else
             echo "Tidak ada file baru atau perubahan untuk di-push."
